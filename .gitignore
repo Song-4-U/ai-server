@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtualenv
+.venv/
+venv/
+env/
+
+# Build / packaging
+build/
+dist/
+*.egg-info/
+
+# env files (commit only .env.example)
+.env*
+!.env.example
+
+# editor / OS
+.DS_Store
+.vscode/
+.idea/
+
+# logs
+*.log
+
+# coverage
+.coverage
+htmlcov/
+/coverage
+
+# Model checkpoints are tracked via Git LFS or external storage in production,
+# 하지만 본 레포는 학습 산출물(.pth)을 그대로 두는 임시 정책이므로 ignore 하지 않음.
+# 필요 시 아래 주석을 해제하세요.
+# *.pth
+# *.ckpt
+# *.onnx
