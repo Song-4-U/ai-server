@@ -159,9 +159,21 @@ py scripts/smoke_test.py --bucket song4u-audio-dev --key uploads/2026/01/01/samp
   - `conv1.in_channels = 1` (mel-spectrogram 단일 채널 입력)
   - `fc = Linear(512, 3)` (3-class timbre classifier)
 - 임베딩: `avgpool` 직후 flatten 결과 (512-D), `/embed` 에서 반환
-- 분류: 학습 시 사용한 3개 클래스. 라벨명은 `class_0/1/2` placeholder 이며, frontend 의 `timbre_label` enum 과 합의 후 `app/ml/loader.py::_default_class_labels` 를 교체해야 합니다.
+- 분류: 학습 시 사용한 3개 클래스. 라벨명은 `["Normal", "Husky", "Clear"]`로 확정되어 `app/ml/loader.py::_default_class_labels`에 반영되었습니다.
 
 ⚠ `app/ml/preprocessing.py` 의 sample rate / n_mels / hop_length 는 **학습 시 사용한 값과 반드시 일치** 시켜야 합니다. 환경변수로 노출되어 있습니다.
+
+---
+
+## 노래 DB 적재 파이프라인 (ETL) 구축 (예정)
+
+현재 core-api가 구동 중인 DB에는 추천할 곡 데이터가 부재한 상태입니다. 향후 다음과 같은 단계를 수행하는 곡 적재 스크립트가 추가될 예정입니다:
+1. 곡 후보 수집 (Spotify API 등)
+2. 보컬 음원 분리 (Demucs / Spleeter 라이브러리)
+3. 5초 구간 샘플링 및 클립 선택
+4. `inference-api` 호출을 통해 각 클립의 `embedding_vector`(512-D) 및 `timbre_label`("Normal", "Husky", "Clear") 생성
+5. 추가적인 메타데이터(장르, 음역대, 성별) 정보와 함께 데이터베이스 `songs` 테이블에 적재 (INSERT)
+
 
 ---
 

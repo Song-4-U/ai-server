@@ -23,7 +23,7 @@
 ### 모델 로딩
 - [x] ResNet18(1-ch) TimbreEncoder 정의 (`app/ml/timbre_encoder.py`)
 - [x] 체크포인트 로더 + device auto-detect + warm-up (`app/ml/loader.py`)
-- [ ] 클래스 라벨 매핑 확정 (현재 placeholder `class_0/1/2`)
+- [x] 클래스 라벨 매핑 확정 (["Normal", "Husky", "Clear"] 로 loader.py 반영)
 - [ ] 학습 코드와 동일한 표준화/정규화 (mean/std) 적용 여부 확인 후 반영
 
 ### 오디오 입력
@@ -75,7 +75,7 @@
 | `EmbedRequest` 호출 방식 | `(bucket, key)` vs `presigned_get_url` 우선순위 | 양쪽 지원 중 |
 | timeout 정책 | core-api 의 `INFERENCE_TIMEOUT_MS=20000` 와 ai-server 의 download/inference 분리 | 확인 필요 |
 | 에러 코드 | `EMBEDDING_TIMEOUT`, `AUDIO_DECODE_FAILED`, `AUDIO_DOWNLOAD_FAILED` 등 | 1차 정의 |
-| 클래스 라벨 | 분류기 출력 3개 라벨의 이름/의미 | 미합의 |
+| 클래스 라벨 | 분류기 출력 3개 라벨의 이름/의미 | 합의 완료 (Normal, Husky, Clear) |
 
 ---
 
@@ -91,4 +91,5 @@
 
 ## Update Log
 
+- 2026-05-25: 3개 음색 라벨("Normal", "Husky", "Clear") 확정 및 loader.py 반영 완료.
 - 2026-05-23: Phase 1 skeleton 완료 (FastAPI + structlog + pydantic-settings, ResNet18 TimbreEncoder, S3/presigned-URL 양쪽 audio source, /embed /classify /health /ready, 문서 초안)

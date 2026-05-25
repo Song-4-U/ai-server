@@ -29,7 +29,8 @@ ai-server/
 │       ├── preprocessing.py   bytes → log-mel spectrogram tensor
 │       └── loader.py          체크포인트 로드 + 디바이스 + warm-up
 ├── scripts/
-│   └── smoke_test.py        /health, /ready, /embed, /classify 단발 호출
+│   ├── smoke_test.py        /health, /ready, /embed, /classify 단발 호출
+│   └── ingest_songs.py      (작성 예정) Spotify API 후보 곡 수집, 보컬 분리, 임베딩 추출 및 DB 적재 파이프라인
 ├── docs/                    ai-server 전용 문서
 ├── best_model_Exp2_Low_LR.pth  학습 체크포인트 (Git LFS 또는 외부 storage 권장)
 ├── .env.example
@@ -102,4 +103,5 @@ flowchart TD
 
 ## Update Log
 
+- 2026-05-25: 3클래스 음색 라벨 확정 관련 호환성 가이드 업데이트
 - 2026-05-23: 초기 폴더 구조 가이드 작성 (Phase 1 skeleton)
