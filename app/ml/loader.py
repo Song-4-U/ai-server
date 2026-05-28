@@ -50,10 +50,12 @@ def _resolve_device(preference: str) -> torch.device:
 
 def _default_class_labels(num_classes: int) -> list[str]:
     """
-    TODO: 실제 학습 시 사용한 라벨 순서로 교체.
-    프론트 `timbre_label` enum 합의 (frontend/docs/FRONTEND_TODO.md) 후 확정 예정.
+    학습 시 사용한 라벨 순서: Normal, Husky, Clear
     """
-    return [f"class_{i}" for i in range(num_classes)]
+    labels = ["Normal", "Husky", "Clear"]
+    if len(labels) == num_classes:
+        return labels
+    return labels[:num_classes] + [f"class_{i}" for i in range(len(labels), num_classes)]
 
 
 def load_model_bundle(settings: Settings) -> ModelBundle:
