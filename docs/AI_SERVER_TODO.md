@@ -91,5 +91,6 @@
 
 ## Update Log
 
+- 2026-06-06: 프로젝트 방향 전환(노래 추천 → 음색 트윈/듀엣 매칭). inference-api 의 책임(/embed, /classify)은 변경 없음. 곡 카탈로그 적재(ETL) 파이프라인 계획 폐기 — 매칭 풀(`voice_profiles`)은 사용자 동의 기반 등록으로 자연 적재되며 별도 배치 작업 불필요.
 - 2026-05-25: 3개 음색 라벨("Normal", "Husky", "Clear") 확정 및 loader.py 반영 완료.
 - 2026-05-23: Phase 1 skeleton 완료 (FastAPI + structlog + pydantic-settings, ResNet18 TimbreEncoder, S3/presigned-URL 양쪽 audio source, /embed /classify /health /ready, 문서 초안)

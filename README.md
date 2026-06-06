@@ -1,6 +1,6 @@
 # Song-4-U inference-api
 
-> "음색 기반 노래 추천 서비스" 의 추론 서버 (`inference-api` / `ai-server`).
+> "음색 기반 음색 트윈/듀엣 매칭 서비스" 의 추론 서버 (`inference-api` / `ai-server`).
 > S3 에 업로드된 오디오를 입력받아 **512-D 음색 임베딩** 을 생성합니다.
 
 `frontend` ↔ `core-api` ↔ **`inference-api`** 의 가장 안쪽 레이어이며, frontend 는 직접 호출하지 않습니다 (core-api 가 호출).
@@ -165,14 +165,11 @@ py scripts/smoke_test.py --bucket song4u-audio-dev --key uploads/2026/01/01/samp
 
 ---
 
-## 노래 DB 적재 파이프라인 (ETL) 구축 (예정)
+## 매칭 풀 적재 방식
 
-현재 core-api가 구동 중인 DB에는 추천할 곡 데이터가 부재한 상태입니다. 향후 다음과 같은 단계를 수행하는 곡 적재 스크립트가 추가될 예정입니다:
-1. 곡 후보 수집 (Spotify API 등)
-2. 보컬 음원 분리 (Demucs / Spleeter 라이브러리)
-3. 5초 구간 샘플링 및 클립 선택
-4. `inference-api` 호출을 통해 각 클립의 `embedding_vector`(512-D) 및 `timbre_label`("Normal", "Husky", "Clear") 생성
-5. 추가적인 메타데이터(장르, 음역대, 성별) 정보와 함께 데이터베이스 `songs` 테이블에 적재 (INSERT)
+프로젝트가 음색 트윈/듀엣 매칭으로 전환되면서, 별도의 곡 카탈로그 적재(ETL) 파이프라인은 더 이상 필요하지 않습니다.
+
+매칭 대상인 `voice_profiles` 는 **사용자가 동의하에 본인 녹음을 등록(`save_profile=true`)** 할 때마다 core-api 가 적재합니다. inference-api 의 역할은 동일합니다: 업로드된 오디오에서 `embedding_vector`(512-D) 와 `timbre_label`("Normal", "Husky", "Clear") 을 생성해 core-api 에 반환하는 것입니다.
 
 
 ---
