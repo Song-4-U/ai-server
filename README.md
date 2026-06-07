@@ -111,7 +111,7 @@ py scripts/smoke_test.py --bucket song4u-audio-dev --key uploads/2026/01/01/samp
 
 ## API 요약
 
-`inference-api` 가 제공하는 엔드포인트 (자세한 계약은 [`../frontend/docs/API_CONTRACTS.md`](../frontend/docs/API_CONTRACTS.md)).
+`inference-api` 가 제공하는 엔드포인트 (자세한 계약은 [`API_CONTRACTS.md`](https://github.com/Song-4-U/backend/blob/master/docs/API_CONTRACTS.md)).
 
 | 메서드 | 경로 | 설명 |
 |--------|------|------|
@@ -178,7 +178,7 @@ py scripts/smoke_test.py --bucket song4u-audio-dev --key uploads/2026/01/01/samp
 
 - [`docs/AI_SERVER_STRUCTURE.md`](./docs/AI_SERVER_STRUCTURE.md) — 폴더 구조 / 레이어 책임 / 모델 호환성
 - [`docs/AI_SERVER_TODO.md`](./docs/AI_SERVER_TODO.md) — Phase 별 To-Do
-- [`../frontend/docs/API_CONTRACTS.md`](../frontend/docs/API_CONTRACTS.md) — inference-api `/embed` 계약
-- [`../frontend/docs/PIPELINE.md`](../frontend/docs/PIPELINE.md) — E2E 파이프라인
-- [`../frontend/docs/ENVIRONMENT.md`](../frontend/docs/ENVIRONMENT.md) — 환경변수 운영 원칙
-- [`../backend/docs/BACKEND_STRUCTURE.md`](../backend/docs/BACKEND_STRUCTURE.md) — 호출자(core-api) 구조
+- [`API_CONTRACTS.md`](https://github.com/Song-4-U/backend/blob/master/docs/API_CONTRACTS.md) — inference-api `/embed` 계약 (backend SSOT)
+- [`PIPELINE.md`](https://github.com/Song-4-U/backend/blob/master/docs/PIPELINE.md) — E2E 파이프라인 (backend SSOT)
+- [`ENVIRONMENT.md`](https://github.com/Song-4-U/backend/blob/master/docs/ENVIRONMENT.md) — 환경변수 운영 원칙 (backend SSOT)
+- [`BACKEND_STRUCTURE.md`](https://github.com/Song-4-U/backend/blob/master/docs/BACKEND_STRUCTURE.md) — 호출자(core-api) 구조

@@ -8,7 +8,7 @@
 
 - [x] Python + FastAPI + pydantic-settings 프로젝트 초기화 (`requirements.txt`, `pyproject.toml`)
 - [x] FastAPI 앱 빌더 + lifespan (`app/main.py`)
-- [x] `.env.example` 작성 + `frontend/docs/ENVIRONMENT.md` 와 일치
+- [x] `.env.example` 작성 + backend `docs/ENVIRONMENT.md` (Song-4-U/backend) 와 일치
 - [x] 환경변수 검증 (`app/config.py`) - fail fast
 - [x] 공통 에러 클래스 + 응답 shape (`app/core/errors.py`)
 - [x] structlog 기반 로깅 + request_id 헤더 propagation (`app/core/middleware.py`)
@@ -82,10 +82,10 @@
 ## 참고 문서
 
 - [AI_SERVER_STRUCTURE.md](./AI_SERVER_STRUCTURE.md) — 폴더 구조 / 레이어 책임
-- [../../frontend/docs/API_CONTRACTS.md](../../frontend/docs/API_CONTRACTS.md) — API 계약 (inference-api `/embed`)
-- [../../frontend/docs/PIPELINE.md](../../frontend/docs/PIPELINE.md) — E2E 파이프라인
-- [../../frontend/docs/ENVIRONMENT.md](../../frontend/docs/ENVIRONMENT.md) — 환경변수
-- [../../backend/docs/BACKEND_STRUCTURE.md](../../backend/docs/BACKEND_STRUCTURE.md) — 상위 호출자(core-api) 구조
+- [API_CONTRACTS.md](https://github.com/Song-4-U/backend/blob/master/docs/API_CONTRACTS.md) — API 계약 (inference-api `/embed`, backend SSOT)
+- [PIPELINE.md](https://github.com/Song-4-U/backend/blob/master/docs/PIPELINE.md) — E2E 파이프라인 (backend SSOT)
+- [ENVIRONMENT.md](https://github.com/Song-4-U/backend/blob/master/docs/ENVIRONMENT.md) — 환경변수 (backend SSOT)
+- [BACKEND_STRUCTURE.md](https://github.com/Song-4-U/backend/blob/master/docs/BACKEND_STRUCTURE.md) — 상위 호출자(core-api) 구조
 
 ---
 

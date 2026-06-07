@@ -29,8 +29,7 @@ ai-server/
 │       ├── preprocessing.py   bytes → log-mel spectrogram tensor
 │       └── loader.py          체크포인트 로드 + 디바이스 + warm-up
 ├── scripts/
-│   ├── smoke_test.py        /health, /ready, /embed, /classify 단발 호출
-│   └── ingest_songs.py      (작성 예정) Spotify API 후보 곡 수집, 보컬 분리, 임베딩 추출 및 DB 적재 파이프라인
+│   └── smoke_test.py        /health, /ready, /embed, /classify 단발 호출
 ├── docs/                    ai-server 전용 문서
 ├── best_model_Exp2_Low_LR.pth  학습 체크포인트 (Git LFS 또는 외부 storage 권장)
 ├── .env.example
@@ -78,7 +77,7 @@ flowchart TD
 다른 backbone (ResNet50 등) 으로 재학습 시:
 1. `EMBEDDING_DIM` env 갱신 (DB `VECTOR(N)` 도 동시 마이그레이션)
 2. `TimbreEncoder` 의 backbone 교체
-3. `frontend/docs/DB_SCHEMA.md`, `API_CONTRACTS.md` 의 `embedding` 길이 명시 갱신
+3. backend `docs/DB_SCHEMA.md`, `docs/API_CONTRACTS.md` (Song-4-U/backend) 의 `embedding` 길이 명시 갱신
 
 ## 외부 노출 응답 규칙
 

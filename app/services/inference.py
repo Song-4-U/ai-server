@@ -1,7 +1,7 @@
 """
 임베딩/분류 유스케이스.
 
-흐름 (frontend/docs/PIPELINE.md 의 4단계):
+흐름 (Song-4-U/backend → docs/PIPELINE.md 의 4단계):
   EmbedRequest -> audio bytes -> spectrogram tensor -> model -> embedding[512]
 
 CPU bound forward 는 `asyncio.to_thread` 로 offload 하여 이벤트 루프를 막지 않는다.

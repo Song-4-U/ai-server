@@ -4,7 +4,7 @@
 단일 진실의 원천:
 - ./.env.example
 - ./docs/AI_SERVER_STRUCTURE.md
-- ../frontend/docs/ENVIRONMENT.md
+- Song-4-U/backend → docs/ENVIRONMENT.md
 
 원칙:
 - 모듈 import 시점에 1회만 검증 (fail fast)
