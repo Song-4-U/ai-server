@@ -2,7 +2,7 @@
 inference-api 의 요청/응답 스키마.
 
 단일 진실의 원천:
-- ../../frontend/docs/API_CONTRACTS.md - inference-api
+- Song-4-U/backend → docs/API_CONTRACTS.md - inference-api
 
 작성 규칙:
 - 외부로 노출되는 필드는 snake_case (core-api / frontend 와 일치)

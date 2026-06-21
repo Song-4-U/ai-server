@@ -1,7 +1,7 @@
 """
 POST /embed
 
-frontend/docs/API_CONTRACTS.md - inference-api 의 단일 엔드포인트.
+Song-4-U/backend → docs/API_CONTRACTS.md - inference-api 의 단일 엔드포인트.
 """
 
 from __future__ import annotations
